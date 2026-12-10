@@ -277,3 +277,4 @@ body.home .launcher { display: none !important; }
 body.home [hidden] { display: none !important; }
 body.home .k-widget .link-btn { white-space: nowrap; padding: 6px 10px; }
 body.home .k-widget .chat-id small { white-space: nowrap; }
+.k-btn-text { background: none; color: var(--k-ink); padding-left: 8px; padding-right: 8px; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--k-y); text-decoration-thickness: 3px; }
