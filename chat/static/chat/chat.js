@@ -10,7 +10,7 @@
   const WELCOME = "Hi! I'm the Khaata assistant. I can check if Khaata fits your business, show what it would fix for you, and estimate what it could save. What brings you here today?";
   const WELCOME_CHIPS = ["I sell on Amazon / Flipkart", "I'm an accountant / CA", "How much does it cost?", "Just exploring"];
 
-  let history = [];          // full Claude message history, returned by the server
+  let history = [];          // full model conversation history, returned by the server
   let lastBrief = {};        // latest lead brief from the assistant
   let leadSubmitted = false;
   let busy = false;

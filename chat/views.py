@@ -1,8 +1,7 @@
 import json
 import logging
-import os
 
-import anthropic
+from google.genai import errors as genai_errors
 from django.http import JsonResponse
 from django.shortcuts import render
 from django.views.decorators.http import require_POST
@@ -52,21 +51,25 @@ def chat_api(request):
     if context.get("lead_submitted"):
         text += "\n\n(Note from the website: this visitor has already submitted the demo request form.)"
 
-    if not os.environ.get("ANTHROPIC_API_KEY"):
+    if not assistant.has_api_key():
         return _fallback("not_configured")
     try:
         result = assistant.respond(history, text)
-    except anthropic.BadRequestError:
-        # Usually a malformed or stale history; retry once from a clean slate.
+    except genai_errors.ClientError as e:
+        if getattr(e, "code", None) != 400:
+            # 401/403 bad key, 429 free-tier rate limit, etc.
+            logger.exception("Gemini client error")
+            return _fallback("api_error")
+        # 400 is usually a malformed or stale history; retry once from a clean slate.
         logger.warning("Bad request, retrying without history", exc_info=True)
         try:
             result = assistant.respond([], text)
-        except anthropic.APIError:
-            logger.exception("Claude API error after retry")
+        except genai_errors.APIError:
+            logger.exception("Gemini API error after retry")
             return _fallback("api_error")
-    except anthropic.APIError:
-        # Covers rate limits, timeouts, connection and server errors.
-        logger.exception("Claude API error")
+    except genai_errors.APIError:
+        # Server errors and other API failures.
+        logger.exception("Gemini API error")
         return _fallback("api_error")
     except Exception:  # noqa: BLE001
         logger.exception("Unexpected chat error")

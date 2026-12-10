@@ -151,7 +151,7 @@ def save_lead(form: dict, brief: dict):
     return lead
 
 
-# --- Tool schemas for Claude ------------------------------------------------------
+# --- Tool schemas for the model-----------------------------------------------------
 
 TOOLS = [
     {
