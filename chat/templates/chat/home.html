@@ -1,0 +1,417 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Khaata · Amazon &amp; Flipkart sales into Tally in minutes</title>
+  <meta name="description" content="Khaata imports your Amazon, Flipkart and other marketplace sales, refunds and stock items into Tally in minutes, GST-ready and reconciled. First 100 invoices free.">
+  <!-- Audit item C: absolute Open Graph image URL (the live site has https://None/...) -->
+  <meta property="og:title" content="Khaata · Marketplace sales into Tally in minutes">
+  <meta property="og:description" content="GST-ready, reconciled imports from Amazon and Flipkart into Tally. First 100 invoices free.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ request.build_absolute_uri }}">
+  <meta property="og:image" content="https://khaata.in/static-v1.0.1/images/logos/khaata_logo_open_graph-581cb590ba919409f792b407a92bb0fd.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f3eb50">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%23f3eb50%22/%3E%3Ctext x=%2216%22 y=%2223%22 font-family=%22Arial%22 font-weight=%22bold%22 font-size=%2219%22 text-anchor=%22middle%22 fill=%22%231f2a44%22%3EK%3C/text%3E%3C/svg%3E">
+  <meta name="csrf-token" content="{{ csrf_token }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'chat/style.css' %}">
+  <link rel="stylesheet" href="{% static 'home/home.css' %}">
+</head>
+<body class="home">
+
+<header class="k-nav">
+  <div class="k-wrap k-nav-in">
+    <a class="k-brand" href="/" aria-label="Khaata home"><img src="https://khaata.in/static-v1.0.1/images/logo-2de9e9752f969ae1e2c9b92bdc60373d.svg" alt="Khaata" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'k-brand-txt',textContent:'Khaata'}))"></a>
+    <nav class="k-links" aria-label="Main">
+      <a href="#how">How it works</a>
+      <a href="#roi">Savings</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#integrations">Integrations</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="k-nav-cta">
+      <a class="k-btn k-btn-ghost k-hide-sm" href="https://khaata.in/login" target="_blank" rel="noopener">Log in</a>
+      <a class="k-btn k-btn-primary" href="#demo">Book a demo</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- 1. Hero: says what Khaata does -->
+  <section class="k-hero">
+    <div class="k-wrap k-hero-grid">
+      <div>
+        <span class="k-pill">For online sellers &amp; accountants</span>
+        <h1 class="k-display">Marketplace sales into Tally. <span class="k-hl">In minutes.</span></h1>
+        <p class="k-lead">Import Amazon and Flipkart sales, refunds and stock items into Tally with one click. Every entry is GST-ready, and reconciled against the marketplace's own data.</p>
+        <div class="k-cta-row">
+          <a class="k-btn k-btn-primary k-btn-lg" href="#demo">Book a free demo</a>
+          <button class="k-btn k-btn-ghost k-btn-lg" type="button" data-start="Hi! I'd like to see if Khaata fits my business.">Ask our assistant</button>
+        </div>
+        <p class="k-micro">First 100 invoices free · No card needed</p>
+      </div>
+
+      <!-- Product mock-up -->
+      <div class="k-mock" aria-label="Illustration of a Khaata import">
+        <div class="k-mock-bar"><i></i><i></i><i></i><span>khaata.in / import</span></div>
+        <div class="k-mock-body">
+          <div class="k-mock-row"><span class="k-chip-sm">Amazon</span><span>Nov 2026 · sales &amp; refunds</span></div>
+          <div class="k-progress"><div class="k-progress-fill" style="--p:100%"></div></div>
+          <div class="k-mock-stats">
+            <div><b data-count="1842">1,842</b><span>invoices imported</span></div>
+            <div><b>11<small> min</small></b><span>total time</span></div>
+            <div><b class="k-good">0</b><span>GSTR-1 errors <s>113</s></span></div>
+          </div>
+          <div class="k-mock-list">
+            <div><span>✓</span> CGST / SGST / IGST split</div>
+            <div><span>✓</span> Refunds as credit notes</div>
+            <div><span>✓</span> Reconciled with Amazon reports</div>
+            <div><span>✓</span> Pushed to Tally</div>
+          </div>
+        </div>
+        <div class="k-float k-float-1">⚡ 70–100 invoices / min</div>
+        <div class="k-float k-float-2">⏱ ~100 hrs saved / 2,000 orders</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Moving partner logo strip -->
+  <section class="k-marquee" aria-label="Works with">
+    <p class="k-marquee-label">Works with the platforms you already use</p>
+    <div class="k-marquee-track">
+      <div class="k-marquee-row">
+        <span><img src="https://khaata.in/static-v1.0.1/images/Home_page_icons/amazon_40x43_blue1-e9a73f871b5ea86b823eadfd2d694f26.png" alt="" onerror="this.remove()">Amazon</span>
+        <span><img src="https://khaata.in/static-v1.0.1/images/Home_page_icons/filpkart-3c9667eca901b851eb97ac27bbeab9d1.png" alt="" onerror="this.remove()">Flipkart</span>
+        <span><img src="https://khaata.in/static-v1.0.1/images/Home_page_icons/Tally-8b69fce92155fd18401d9170547453d2.png" alt="" onerror="this.remove()">Tally</span>
+        <span><img src="https://khaata.in/static-v1.0.1/images/Home_page_icons/Swiggy-ecc1335272a8230ed64e95df9490f3e4.png" alt="" onerror="this.remove()">Swiggy</span>
+        <span><img src="https://khaata.in/static-v1.0.1/images/Home_page_icons/Zomato-de280720189cf7395ab802b443e27d11.png" alt="" onerror="this.remove()">Zomato</span>
+        <span><img src="https://khaata.in/static-v1.0.1/images/Home_page_icons/Quickbook-774d8859a7845625ec79e9506dfab535.png" alt="" onerror="this.remove()">QuickBooks</span>
+        <span>Shopify</span>
+        <span>Snapdeal</span>
+      </div>
+      <div class="k-marquee-row" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- 4. Benefits: mock-up with numbered callouts -->
+  <section class="k-section" id="benefits">
+    <div class="k-wrap">
+      <div class="k-head">
+        <span class="k-pill">Why Khaata</span>
+        <h2 class="k-h2">Everything your accountant needs. Nothing typed by hand.</h2>
+      </div>
+      <div class="k-benefits">
+        <div class="k-ledger" aria-hidden="true">
+          <div class="k-ledger-head"><span>Voucher</span><span>Party</span><span>GST</span><span>Amount</span></div>
+          <div class="k-ledger-row"><span>Sales #A-40213</span><span>Amazon B2C · MH</span><span>CGST+SGST 9%</span><span>₹1,180</span></div>
+          <div class="k-ledger-row"><span>Sales #A-40214</span><span>Acme Pvt Ltd · 27AAB…</span><span>IGST 18%</span><span>₹4,720</span></div>
+          <div class="k-ledger-row k-neg"><span>Credit note #R-881</span><span>Amazon B2C · KA</span><span>IGST 18%</span><span>−₹590</span></div>
+          <div class="k-ledger-row"><span>Sales #F-11902</span><span>Flipkart · DL</span><span>IGST 12%</span><span>₹2,240</span></div>
+          <div class="k-ledger-foot"><span>Reconciled ✓ 1,842 / 1,842</span><span>Shipping &amp; gift-wrap fees included</span></div>
+          <i class="k-dot" style="--x:97%;--y:4%">1</i>
+          <i class="k-dot" style="--x:63%;--y:4%">2</i>
+          <i class="k-dot" style="--x:2%;--y:58%">3</i>
+          <i class="k-dot" style="--x:2%;--y:88%">4</i>
+          <i class="k-dot" style="--x:2%;--y:4%">5</i>
+          <i class="k-dot" style="--x:97%;--y:96%">6</i>
+        </div>
+        <ol class="k-callouts">
+          <li><b>1</b><div><h3>Quick &amp; easy</h3><p>One click imports 70–100 invoices a minute. No manual entry in Tally.</p></div></li>
+          <li><b>2</b><div><h3>GST-ready entries</h3><p>CGST, SGST, IGST and GSTIN for B2B clients on every voucher.</p></div></li>
+          <li><b>3</b><div><h3>Refunds handled</h3><p>Refunds come in as credit notes, with stock quantities adjusted.</p></div></li>
+          <li><b>4</b><div><h3>Reconciled</h3><p>Checked against the marketplace's own data, so nothing is missed.</p></div></li>
+          <li><b>5</b><div><h3>Your way</h3><p>Import a day, a week, a month, or a single invoice.</p></div></li>
+          <li><b>6</b><div><h3>Reports &amp; security</h3><p>Product-level profitability, and fully encrypted data transfer.</p></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. Interactive workflow -->
+  <section class="k-section k-dark" id="how">
+    <div class="k-wrap">
+      <div class="k-head">
+        <span class="k-pill k-pill-y">How it works</span>
+        <h2 class="k-h2">From seller account to Tally in four steps.</h2>
+      </div>
+      <div class="k-flow">
+        <div class="k-flow-tabs" role="tablist" aria-label="How Khaata works">
+          <button role="tab" aria-selected="true" aria-controls="step-panel" data-step="0"><b>01</b>Connect</button>
+          <button role="tab" aria-selected="false" aria-controls="step-panel" data-step="1"><b>02</b>Import</button>
+          <button role="tab" aria-selected="false" aria-controls="step-panel" data-step="2"><b>03</b>Reconcile</button>
+          <button role="tab" aria-selected="false" aria-controls="step-panel" data-step="3"><b>04</b>Push to Tally</button>
+        </div>
+        <div class="k-flow-panel" id="step-panel" role="tabpanel" aria-live="polite">
+          <div class="k-flow-text">
+            <h3 id="stepTitle"></h3>
+            <p id="stepText"></p>
+          </div>
+          <div class="k-flow-visual" id="stepVisual"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. ROI calculator -->
+  <section class="k-section" id="roi">
+    <div class="k-wrap">
+      <div class="k-head">
+        <span class="k-pill">Savings calculator</span>
+        <h2 class="k-h2">How much time would Khaata give you back?</h2>
+      </div>
+      <div class="k-roi">
+        <div class="k-roi-input">
+          <label for="orders">Orders per month</label>
+          <output id="ordersOut" for="orders">1,500</output>
+          <input type="range" id="orders" min="100" max="10000" step="100" value="1500" aria-describedby="roiNote">
+          <div class="k-range-scale"><span>100</span><span>10,000</span></div>
+          <label for="rate" class="k-mt">Cost of an hour of accounting work (₹)</label>
+          <input type="number" id="rate" min="0" max="5000" value="200" inputmode="numeric">
+        </div>
+        <div class="k-roi-out">
+          <div class="k-stat"><b id="hoursOut">75</b><span>hours saved a month</span></div>
+          <div class="k-stat"><b id="daysOut">9.4</b><span>working days</span></div>
+          <div class="k-stat"><b id="costOut">₹3,000</b><span>Khaata cost a month</span></div>
+          <div class="k-stat k-stat-y"><b id="netOut">₹12,000</b><span>net saving a month</span></div>
+          <p class="k-note" id="roiNote">Rough estimate from Khaata's published figures: about 100 hours saved per 2,000 orders, and ₹2–₹2.50 per invoice. Assumes one invoice per order.</p>
+          <a class="k-btn k-btn-primary" href="#demo">Get an exact quote in a demo</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Testimonials: video + text -->
+  <section class="k-section k-soft" id="customers">
+    <div class="k-wrap">
+      <div class="k-head">
+        <span class="k-pill">Customers</span>
+        <h2 class="k-h2">Sellers and CAs who stopped typing.</h2>
+      </div>
+      <div class="k-videos">
+        <figure class="k-video">
+          <video controls playsinline preload="none" poster="{% static 'home/testimonial-1.jpg' %}"><source src="{% static 'home/testimonial-1.mp4' %}" type="video/mp4"></video>
+          <figcaption>Video testimonial · sample</figcaption>
+        </figure>
+        <figure class="k-video">
+          <video controls playsinline preload="none" poster="{% static 'home/testimonial-2.jpg' %}"><source src="{% static 'home/testimonial-2.mp4' %}" type="video/mp4"></video>
+          <figcaption>Video testimonial · sample</figcaption>
+        </figure>
+        <div class="k-quotes">
+          <blockquote><p>"Khaata helps me import my sales and refunds in under 12 minutes, every month."</p><cite>Sohel Bohra · Business owner, Pune</cite></blockquote>
+          <blockquote><p>"We have fully integrated Khaata in our GST filing workflow. We are able to reconcile and file GST within an hour."</p><cite>Vishwajeet Dangat · Business owner, Pune</cite></blockquote>
+          <blockquote><p>"As a CA, I had many problems with refunds and credit notes. The Khaata team worked with me to resolve all my Amazon accounting needs."</p><cite>Sanjeev Ranjan · Chartered Accountant, New Delhi</cite></blockquote>
+          <blockquote><p>"We needed batch number and expiry date in our invoices in Tally. Khaata was the only tool able to help us."</p><cite>Vishal C · E-commerce manager, Mumbai</cite></blockquote>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 13. Integrations with status -->
+  <section class="k-section" id="integrations">
+    <div class="k-wrap">
+      <div class="k-head">
+        <span class="k-pill">Integrations</span>
+        <h2 class="k-h2">What connects, and what gets imported.</h2>
+      </div>
+      <div class="k-int-grid">
+        <div class="k-int"><h3>Amazon</h3><span class="k-badge k-ok">Live</span><p>Sales, refunds, TCS and settlements. Connect via Amazon's Seller App Store (SP-API).</p></div>
+        <div class="k-int"><h3>Flipkart</h3><span class="k-badge k-ok">Live</span><p>Sales and refunds into Tally. Setup details shared in the demo.</p></div>
+        <div class="k-int"><h3>Tally</h3><span class="k-badge k-ok">Live</span><p>Tally ERP 9 and TallyPrime*. Sales, credit notes, stock items, GST ledgers.</p></div>
+        <div class="k-int"><h3>Shopify &amp; Snapdeal</h3><span class="k-badge k-wait">Ask us</span><p>Listed on the site. Coverage confirmed in your demo.</p></div>
+        <div class="k-int"><h3>Swiggy &amp; Zomato</h3><span class="k-badge k-wait">Ask us</span><p>For restaurants and cloud kitchens. Coverage confirmed in your demo.</p></div>
+        <div class="k-int"><h3>QuickBooks</h3><span class="k-badge k-wait">Ask us</span><p>An alternative to Tally. Coverage confirmed in your demo.</p></div>
+      </div>
+      <p class="k-note">* TallyPrime support to be confirmed by the Khaata team. Not on the list? <button class="k-link" type="button" data-start="Does Khaata work with my marketplace?">Ask the assistant</button>.</p>
+    </div>
+  </section>
+
+  <!-- 12. Pricing cards + plan picker -->
+  <section class="k-section k-soft" id="pricing">
+    <div class="k-wrap">
+      <div class="k-head">
+        <span class="k-pill">Pricing</span>
+        <h2 class="k-h2">Start free. Pay only for what you import.</h2>
+      </div>
+      <div class="k-picker">
+        <label for="planOrders">How many invoices do you create a month?</label>
+        <input type="number" id="planOrders" min="0" max="500000" value="1500" inputmode="numeric">
+        <p id="planAnswer" aria-live="polite"></p>
+      </div>
+      <div class="k-plans">
+        <div class="k-plan" id="planBasic">
+          <h3>Basic</h3>
+          <div class="k-price">Free<small> · first 100 invoices</small></div>
+          <ul>
+            <li class="y">Invoices into Khaata</li>
+            <li class="y">Basic analytics</li>
+            <li class="y">Email support, 48-hour response</li>
+            <li class="n">Import to Tally</li>
+            <li class="n">Reconciliation &amp; settlements</li>
+          </ul>
+          <a class="k-btn k-btn-ghost" href="https://khaata.in/signup" target="_blank" rel="noopener">Start free</a>
+        </div>
+        <div class="k-plan k-plan-hi" id="planAcc">
+          <span class="k-ribbon">Most sellers</span>
+          <h3>Accountant</h3>
+          <div class="k-price">₹2–₹2.50<small> / invoice · pay as you go</small></div>
+          <ul>
+            <li class="y">GST-compliant import into Tally</li>
+            <li class="y">Sales, refunds, TCS, settlements</li>
+            <li class="y">State-wise and order-wise views</li>
+            <li class="y">Payment reconciliation, SKU data</li>
+            <li class="y">Email support, 6-hour response</li>
+          </ul>
+          <table class="k-tiers"><tr><th>Recharge</th><th>Per invoice</th></tr><tr><td>Up to ₹500</td><td>₹2.50</td></tr><tr><td>₹501–₹2,000</td><td>₹2.20</td></tr><tr><td>₹2,001–₹5,000</td><td>₹2.00</td></tr></table>
+          <a class="k-btn k-btn-primary" href="#demo">Book a demo</a>
+        </div>
+      </div>
+      <p class="k-note">Points never expire, and can also be used for analytics and re-pricing tools.</p>
+    </div>
+  </section>
+
+  <!-- 6-8. FAQ with categories, working search, correct accordion -->
+  <section class="k-section" id="faq">
+    <div class="k-wrap k-faq-wrap">
+      <div class="k-head">
+        <span class="k-pill">FAQ</span>
+        <h2 class="k-h2">Questions, answered.</h2>
+      </div>
+      <div class="k-faq-tools">
+        <input type="search" id="faqSearch" placeholder="Search questions, e.g. refunds, GST, Flipkart" aria-label="Search FAQ">
+        <div class="k-faq-cats" role="group" aria-label="FAQ categories">
+          <button type="button" class="on" data-cat="all">All</button>
+          <button type="button" data-cat="start">Getting started</button>
+          <button type="button" data-cat="int">Integrations</button>
+          <button type="button" data-cat="price">Pricing</button>
+          <button type="button" data-cat="data">Data &amp; GST</button>
+        </div>
+      </div>
+      <div class="k-faq" id="faqList"></div>
+      <div class="k-faq-empty" id="faqEmpty" hidden>
+        <p>No questions match "<span id="faqTerm"></span>".</p>
+        <button class="k-btn k-btn-primary" type="button" id="faqAsk">Ask the assistant instead</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. Book a demo -->
+  <section class="k-section k-dark" id="demo">
+    <div class="k-wrap k-demo">
+      <div>
+        <span class="k-pill k-pill-y">Free demo</span>
+        <h2 class="k-h2">See your own data in Tally, live.</h2>
+        <h3 class="k-sub">What to expect</h3>
+        <ol class="k-expect">
+          <li><b>20 minutes</b> on a call with the Khaata team</li>
+          <li>We look at <b>your marketplaces, volume and Tally setup</b></li>
+          <li>A live import of sample invoices, with GST split</li>
+          <li>An exact monthly cost, and help with setup</li>
+        </ol>
+        <p class="k-micro">Prefer to talk now? Call <a href="tel:+919650068620">+91 96500 68620</a></p>
+      </div>
+      <div>
+      <form class="k-book" id="bookForm" novalidate>
+        <fieldset>
+          <legend>1. Pick a day</legend>
+          <div class="k-days" id="days"></div>
+        </fieldset>
+        <fieldset>
+          <legend>2. Pick a time (IST)</legend>
+          <div class="k-slots" id="slots"></div>
+        </fieldset>
+        <fieldset>
+          <legend>3. Your details</legend>
+          <input name="name" placeholder="Your name" maxlength="100" autocomplete="name">
+          <input name="contact" placeholder="Phone or email" maxlength="120" autocomplete="tel">
+          <input name="orders" placeholder="Orders per month (optional)" maxlength="20" inputmode="numeric">
+        </fieldset>
+        <p class="k-err" id="bookErr" hidden></p>
+        <button class="k-btn k-btn-y k-btn-lg" type="submit">Request this slot</button>
+        <p class="k-micro">The team confirms by phone or email. Prototype: requests are logged for the demo.</p>
+      </form>
+      <div class="k-book k-done" id="bookDone" hidden></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Audit A/B: no placeholder blog posts. Show the one real update only. -->
+  <section class="k-section">
+    <div class="k-wrap">
+      <div class="k-head"><span class="k-pill">What's new</span><h2 class="k-h2">Latest from Khaata</h2></div>
+      <article class="k-news">
+        <div>
+          <h3>New reconciliation report</h3>
+          <p>Check missing and existing invoices day by day, and make sure every sales order made it into your books.</p>
+        </div>
+        <button class="k-btn k-btn-ghost" type="button" data-start="What does the reconciliation report do?">Ask how it works</button>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="k-footer">
+  <div class="k-wrap k-foot-grid">
+    <div>
+      <strong class="k-foot-brand">Khaata</strong>
+      <p>Marketplace accounting, done in minutes.</p>
+      <p><a href="tel:+919650068620">+91 96500 68620</a> · <a href="https://khaata.in/contact" target="_blank" rel="noopener">Contact</a></p>
+    </div>
+    <div>
+      <h4>Product</h4>
+      <a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#integrations">Integrations</a><a href="#faq">FAQ</a>
+    </div>
+    <div>
+      <h4>Prototype</h4>
+      <a href="/assistant">Assistant demo page</a>
+      <a href="#changes">What changed in this redesign</a>
+    </div>
+  </div>
+  <details class="k-wrap k-changes" id="changes">
+    <summary>What changed in this redesign (audit items)</summary>
+    <ul>
+      <li><b>1 Hero:</b> says what Khaata does, for whom.</li>
+      <li><b>2 Video testimonials</b> next to the real customer quotes.</li>
+      <li><b>3 Moving logo strip</b> (pauses on hover, still for reduced motion).</li>
+      <li><b>4 Benefits</b> as one product view with numbered callouts.</li>
+      <li><b>5 Solution finder:</b> the AI assistant, on every page.</li>
+      <li><b>6–8 FAQ:</b> categories, a search that works, accordion arrow that turns, aria-expanded.</li>
+      <li><b>9 ROI calculator</b> using Khaata's published figures.</li>
+      <li><b>10 Demo booking</b> with day and time picker, confirmation and "what to expect".</li>
+      <li><b>11 Interactive 4-step walkthrough.</b></li>
+      <li><b>12 Pricing cards</b> with a "which plan fits me?" input.</li>
+      <li><b>13 Integrations</b> with what's imported and status.</li>
+      <li><b>A–F:</b> placeholder blog removed, broken share image fixed, SP-API not MWS, TallyPrime wording, general "How it works" instead of Amazon-only.</li>
+    </ul>
+  </details>
+  <p class="k-wrap k-disclaimer">Redesign prototype built for an internship assignment. Product facts are from khaata.in's public pages. Video testimonials are samples recorded for this prototype.</p>
+</footer>
+
+<!-- Chatbot widget (feature 5: solution finder) -->
+<button class="k-launcher" id="launcher" type="button" aria-label="Open the Khaata assistant"><span class="k-launch-dot"></span> Ask Khaata</button>
+<div class="chat k-widget" id="chat" aria-label="Khaata Assistant chat">
+  <div class="chat-head">
+    <div class="chat-id">
+      <span class="avatar">K</span>
+      <div><strong>Khaata Assistant</strong><small><i class="dot"></i> AI · replies in seconds</small></div>
+    </div>
+    <div class="chat-actions">
+      <button class="link-btn" id="handoffBtn" type="button">Talk to a person</button>
+      <button class="icon-btn" id="resetBtn" type="button" title="Start over" aria-label="Start over">↺</button>
+      <button class="icon-btn" id="closeBtn" type="button" aria-label="Close chat">✕</button>
+    </div>
+  </div>
+  <div class="chat-body" id="chatBody" aria-live="polite"></div>
+  <form class="chat-input" id="chatForm" autocomplete="off">
+    <input id="chatInput" type="text" maxlength="1500" placeholder="Ask about Khaata…" aria-label="Message">
+    <button type="submit" id="sendBtn" aria-label="Send">➤</button>
+  </form>
+  <div class="chat-foot">AI assistant · estimates are approximate</div>
+</div>
+
+<script src="{% static 'chat/chat.js' %}"></script>
+<script src="{% static 'home/home.js' %}"></script>
+</body>
+</html>

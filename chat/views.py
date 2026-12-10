@@ -15,6 +15,10 @@ MAX_USER_CHARS = 1500
 MAX_BODY_BYTES = 400_000
 
 
+def home(request):
+    return render(request, "chat/home.html")
+
+
 def index(request):
     return render(request, "chat/index.html")
 
