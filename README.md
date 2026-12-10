@@ -34,7 +34,7 @@ Open http://localhost:8000. Without an API key the chat still works in fallback 
 | Variable | Purpose |
 |---|---|
 | `GEMINI_API_KEY` | Free key from https://aistudio.google.com/apikey (required for AI replies) |
-| `GEMINI_MODEL` | Gemini model, default `gemini-3.8-flash` |
+| `GEMINI_MODEL` | Gemini model, comma-separated fallback list, default `gemini-3.5-flash-lite,gemini-2.5-flash,gemini-3.8-flash` |
 | `DJANGO_SECRET_KEY` | Set a random value in production |
 | `LEAD_WEBHOOK_URL` | Optional: POST each demo request here (e.g. a Google Sheet / Zapier webhook) |
 

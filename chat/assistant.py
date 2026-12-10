@@ -17,7 +17,7 @@ KNOWLEDGE = (Path(__file__).parent / "knowledge.md").read_text(encoding="utf-8")
 
 # First model is tried first; if Google reports it as unavailable (404), the next one is used.
 MODELS = [m.strip() for m in os.environ.get(
-    "GEMINI_MODEL", "gemini-3.8-flash,gemini-3.5-flash-lite,gemini-2.5-flash").split(",") if m.strip()]
+    "GEMINI_MODEL", "gemini-3.5-flash-lite,gemini-2.5-flash,gemini-3.8-flash").split(",") if m.strip()]
 _model_index = 0
 MAX_TOOL_ROUNDS = 5
 MAX_HISTORY_MESSAGES = 60
@@ -96,7 +96,7 @@ def get_client():
     global _client
     if _client is None:
         # Reads GEMINI_API_KEY (or GOOGLE_API_KEY) from the environment.
-        _client = genai.Client(http_options=types.HttpOptions(timeout=45_000))
+        _client = genai.Client(http_options=types.HttpOptions(timeout=20_000))
     return _client
 
 
@@ -112,18 +112,33 @@ def split_chips(text: str):
     return text[: m.start()].strip(), chips
 
 
+RETRYABLE = {404, 408, 429, 500, 503, 504}
+
+
 def _call_model(contents):
+    """Call the current model; on unavailable/slow/overloaded errors, fall through to the next one."""
     global _model_index
-    while True:
-        model = MODELS[_model_index]
+    last_error = None
+    for i in range(_model_index, len(MODELS)):
+        model = MODELS[i]
         try:
-            return _generate(model, contents)
-        except genai_errors.ClientError as e:
-            if getattr(e, "code", None) == 404 and _model_index < len(MODELS) - 1:
-                logger.warning("Model %s unavailable, trying %s", model, MODELS[_model_index + 1])
-                _model_index += 1
+            response = _generate(model, contents)
+            if i != _model_index and last_error is not None and getattr(last_error, "code", None) == 404:
+                _model_index = i  # remember to skip models that don't exist for this key
+            return response
+        except genai_errors.APIError as e:
+            if getattr(e, "code", None) in RETRYABLE and i < len(MODELS) - 1:
+                logger.warning("Model %s failed (%s), trying %s", model, getattr(e, "code", None), MODELS[i + 1])
+                last_error = e
                 continue
             raise
+        except Exception as e:  # noqa: BLE001 - network timeouts from the HTTP client
+            if "timeout" in type(e).__name__.lower() and i < len(MODELS) - 1:
+                logger.warning("Model %s timed out, trying %s", model, MODELS[i + 1])
+                last_error = e
+                continue
+            raise
+    raise last_error
 
 
 def current_model():
