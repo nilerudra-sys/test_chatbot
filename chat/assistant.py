@@ -22,7 +22,11 @@ _DEFAULT_MODELS = ["gemini-3.5-flash-lite", "gemini-2.5-flash", "gemini-2.5-flas
 MODELS = []
 for _m in os.environ.get("GEMINI_MODEL", "").split(",") + _DEFAULT_MODELS:
     _m = _m.strip()
-    if _m and _m not in MODELS:
+    # Ignore anything that isn't a model name (e.g. a key pasted into the wrong variable),
+    # so it is never used or shown on /api/health.
+    if not re.fullmatch(r"(gemini|gemma)-[a-z0-9.\-]{1,60}", _m):
+        continue
+    if _m not in MODELS:
         MODELS.append(_m)
 _model_index = 0
 MAX_TOOL_ROUNDS = 5
