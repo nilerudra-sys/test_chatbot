@@ -1,0 +1,6 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "khaata_bot/wsgi.py": { "maxDuration": 60 }
+  }
+}

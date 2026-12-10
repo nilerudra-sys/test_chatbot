@@ -1,0 +1,114 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Khaata Assistant · Find out if Khaata fits your business</title>
+  <meta name="description" content="A prototype AI assistant for Khaata: check compatibility, see how Khaata fixes your marketplace-to-Tally accounting, estimate savings and book a demo.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%23f3eb50%22/%3E%3Ctext x=%2216%22 y=%2223%22 font-family=%22Arial%22 font-weight=%22bold%22 font-size=%2219%22 text-anchor=%22middle%22 fill=%22%231f2a44%22%3EK%3C/text%3E%3C/svg%3E">
+  <meta name="csrf-token" content="{{ csrf_token }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'chat/style.css' %}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-in">
+      <a class="brand" href="#"><span class="logo">K</span> Khaata <span class="brand-sub">Assistant</span></a>
+      <nav>
+        <a href="#how">How it works</a>
+        <a href="#try">Try asking</a>
+        <a class="btn btn-ghost" href="https://khaata.in" target="_blank" rel="noopener">Visit khaata.in</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">AI business assistant · Prototype</span>
+          <h1>Find out in 2 minutes if <mark>Khaata</mark> fits your business.</h1>
+          <p class="lead">Tell the assistant where you sell, how many orders you get and how you keep your books. It checks compatibility, shows how Khaata fixes your accounting problems, estimates your savings and books a free demo.</p>
+          <div class="hero-cta">
+            <button class="btn btn-primary" data-start="Hi! I'd like to see if Khaata fits my business.">Start chatting</button>
+            <a class="btn btn-ghost" href="#how">How Khaata works</a>
+          </div>
+          <ul class="caps">
+            <li><span>✓</span> Check compatibility</li>
+            <li><span>✓</span> See how it fixes your problems</li>
+            <li><span>✓</span> Estimate savings</li>
+            <li><span>✓</span> Book a demo</li>
+          </ul>
+        </div>
+
+        <!-- Chat window -->
+        <div class="chat" id="chat" aria-label="Khaata Assistant chat">
+          <div class="chat-head">
+            <div class="chat-id">
+              <span class="avatar">K</span>
+              <div><strong>Khaata Assistant</strong><small><i class="dot"></i> AI assistant · replies in seconds</small></div>
+            </div>
+            <div class="chat-actions">
+              <button class="link-btn" id="handoffBtn" type="button">Talk to a person</button>
+              <button class="icon-btn" id="resetBtn" type="button" title="Start over" aria-label="Start over">↺</button>
+              <button class="icon-btn close-mobile" id="closeBtn" type="button" aria-label="Close chat">✕</button>
+            </div>
+          </div>
+          <div class="chat-body" id="chatBody" aria-live="polite"></div>
+          <form class="chat-input" id="chatForm" autocomplete="off">
+            <input id="chatInput" type="text" maxlength="1500" placeholder="Type your question…" aria-label="Message">
+            <button type="submit" id="sendBtn" aria-label="Send">➤</button>
+          </form>
+          <div class="chat-foot">AI assistant · Estimates are approximate · Demo prototype</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="what">
+      <div class="wrap">
+        <h2>What the assistant can do</h2>
+        <div class="tiles">
+          <div class="tile"><span class="ti">🔌</span><h3>Check compatibility</h3><p>Amazon, Flipkart, Tally and more. Clear answers: supported, needs confirmation, or not listed.</p></div>
+          <div class="tile"><span class="ti">🧩</span><h3>Fix your exact problems</h3><p>Manual entry, messy refunds, GSTR-1 mismatches: see how Khaata handles each one.</p></div>
+          <div class="tile"><span class="ti">⏱️</span><h3>Estimate savings</h3><p>Hours saved and monthly cost for your order volume, from Khaata's published figures.</p></div>
+          <div class="tile"><span class="ti">📅</span><h3>Book a demo</h3><p>One quick form. The team gets a summary so you never repeat yourself.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="how">
+      <div class="wrap">
+        <h2>How Khaata works</h2>
+        <ol class="steps">
+          <li><b>1</b><h3>Connect your marketplace</h3><p>Authorize Khaata from your seller account in a few clicks.</p></li>
+          <li><b>2</b><h3>Import with one click</h3><p>Sales, refunds and stock items, GST-split, about 70 to 100 invoices a minute.</p></li>
+          <li><b>3</b><h3>Reconcile and push to Tally</h3><p>Check against marketplace data, then file GST from clean books.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="try">
+      <div class="wrap">
+        <h2>Try asking</h2>
+        <div class="examples">
+          <button data-start="I sell about 1,500 orders a month on Amazon and Flipkart. Is Khaata worth it?">"I sell about 1,500 orders a month on Amazon and Flipkart. Is Khaata worth it?"</button>
+          <button data-start="Does Khaata work with TallyPrime and Shopify?">"Does Khaata work with TallyPrime and Shopify?"</button>
+          <button data-start="I'm a CA. How does Khaata handle refunds and credit notes?">"I'm a CA. How does Khaata handle refunds and credit notes?"</button>
+          <button data-start="How much does Khaata cost?">"How much does Khaata cost?"</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p>Prototype built as part of an internship assignment for <a href="https://khaata.in" target="_blank" rel="noopener">khaata.in</a>. Product information is taken from khaata.in's public pages; estimates are approximate and details are confirmed by the Khaata team.</p>
+    </div>
+  </footer>
+
+  <button class="launcher" id="launcher" type="button" aria-label="Open chat"><span>💬</span> Ask the assistant</button>
+
+  <script src="{% static 'chat/chat.js' %}"></script>
+</body>
+</html>

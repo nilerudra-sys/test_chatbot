@@ -1,0 +1,9 @@
+from django.urls import path
+
+from chat import views
+
+urlpatterns = [
+    path("", views.index, name="index"),
+    path("api/chat", views.chat_api, name="chat_api"),
+    path("api/lead", views.lead_api, name="lead_api"),
+]

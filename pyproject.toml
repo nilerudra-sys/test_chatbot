@@ -1,0 +1,14 @@
+[project]
+name = "khaata-assistant"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "Django>=6.1,<6.2",
+    "anthropic>=2.20,<3",
+    "gunicorn>=23",
+    "whitenoise>=6.9",
+    "requests>=2.32",
+]
+
+[tool.vercel]
+entrypoint = "khaata_bot.wsgi:application"
