@@ -6,6 +6,7 @@ import re
 from pathlib import Path
 
 from google import genai
+from google.genai import errors as genai_errors
 from google.genai import types
 
 from .tools import TOOLS, run_tool
@@ -14,7 +15,10 @@ logger = logging.getLogger(__name__)
 
 KNOWLEDGE = (Path(__file__).parent / "knowledge.md").read_text(encoding="utf-8")
 
-MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.8-flash")
+# First model is tried first; if Google reports it as unavailable (404), the next one is used.
+MODELS = [m.strip() for m in os.environ.get(
+    "GEMINI_MODEL", "gemini-3.8-flash,gemini-3.5-flash-lite,gemini-2.5-flash").split(",") if m.strip()]
+_model_index = 0
 MAX_TOOL_ROUNDS = 5
 MAX_HISTORY_MESSAGES = 60
 
@@ -109,8 +113,26 @@ def split_chips(text: str):
 
 
 def _call_model(contents):
+    global _model_index
+    while True:
+        model = MODELS[_model_index]
+        try:
+            return _generate(model, contents)
+        except genai_errors.ClientError as e:
+            if getattr(e, "code", None) == 404 and _model_index < len(MODELS) - 1:
+                logger.warning("Model %s unavailable, trying %s", model, MODELS[_model_index + 1])
+                _model_index += 1
+                continue
+            raise
+
+
+def current_model():
+    return MODELS[_model_index]
+
+
+def _generate(model, contents):
     return get_client().models.generate_content(
-        model=MODEL,
+        model=model,
         contents=contents,
         config=types.GenerateContentConfig(
             system_instruction=SYSTEM_PROMPT,
