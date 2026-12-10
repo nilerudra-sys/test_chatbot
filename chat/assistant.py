@@ -17,7 +17,7 @@ logger = logging.getLogger(__name__)
 KNOWLEDGE = (Path(__file__).parent / "knowledge.md").read_text(encoding="utf-8")
 
 # First model is tried first; if Google reports it as unavailable (404), the next one is used.
-_DEFAULT_MODELS = ["gemini-3.5-flash-lite", "gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-3.8-flash"]
+_DEFAULT_MODELS = ["gemini-3.5-flash-lite", "gemini-3.8-flash"]
 # Models from GEMINI_MODEL go first; the defaults are always kept after them as fallbacks.
 MODELS = []
 for _m in os.environ.get("GEMINI_MODEL", "").split(",") + _DEFAULT_MODELS:
@@ -227,12 +227,12 @@ def respond(history, user_text):
                 cards.append(card)
             responses.append(types.Part.from_function_response(
                 name=call.name, response=json.loads(json.dumps(result, default=str))))
-        contents.append(types.Content(role="tool", parts=responses))
+        contents.append(types.Content(role="user", parts=responses))
 
     text, chips = split_chips("\n\n".join(p for p in reply_parts if p))
     # Chip markers can appear in intermediate text parts too; strip any leftovers.
     text = re.sub(r"\[\[\s*chips\s*:.*?\]\]", "", text, flags=re.IGNORECASE | re.DOTALL).strip()
-    if contents and contents[-1].role == "tool":
+    if contents and contents[-1].parts and contents[-1].parts[0].function_response:
         # Ended on tool results with no final answer; drop the dangling call/result pair.
         contents = contents[:-2]
     return {"reply": text, "chips": chips, "cards": cards, "history": [_dump(c) for c in contents]}
