@@ -2,6 +2,7 @@
 import json
 import logging
 import os
+import threading
 import re
 from pathlib import Path
 
@@ -16,8 +17,13 @@ logger = logging.getLogger(__name__)
 KNOWLEDGE = (Path(__file__).parent / "knowledge.md").read_text(encoding="utf-8")
 
 # First model is tried first; if Google reports it as unavailable (404), the next one is used.
-MODELS = [m.strip() for m in os.environ.get(
-    "GEMINI_MODEL", "gemini-3.5-flash-lite,gemini-2.5-flash,gemini-3.8-flash").split(",") if m.strip()]
+_DEFAULT_MODELS = ["gemini-3.5-flash-lite", "gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-3.8-flash"]
+# Models from GEMINI_MODEL go first; the defaults are always kept after them as fallbacks.
+MODELS = []
+for _m in os.environ.get("GEMINI_MODEL", "").split(",") + _DEFAULT_MODELS:
+    _m = _m.strip()
+    if _m and _m not in MODELS:
+        MODELS.append(_m)
 _model_index = 0
 MAX_TOOL_ROUNDS = 5
 MAX_HISTORY_MESSAGES = 60
@@ -92,12 +98,16 @@ GEMINI_TOOLS = [types.Tool(function_declarations=[
 _client = None
 
 
+_client_lock = threading.Lock()
+
+
 def get_client():
     global _client
-    if _client is None:
-        # Reads GEMINI_API_KEY (or GOOGLE_API_KEY) from the environment.
-        _client = genai.Client(http_options=types.HttpOptions(timeout=20_000))
-    return _client
+    with _client_lock:
+        if _client is None:
+            # Reads GEMINI_API_KEY (or GOOGLE_API_KEY) from the environment.
+            _client = genai.Client(http_options=types.HttpOptions(timeout=20_000))
+        return _client
 
 
 def has_api_key():

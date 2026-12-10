@@ -80,20 +80,37 @@ def chat_api(request):
 
 
 def health(request):
-    """Diagnostics: is the key set, and does a tiny model call work? Never returns the key."""
-    info = {"api_key_set": assistant.has_api_key(), "models": assistant.MODELS}
+    """Diagnostics: tries every model with a tiny request and reports each result. Never returns the key."""
+    import os
+    import time
+    from concurrent.futures import ThreadPoolExecutor
+    from google.genai import types as gtypes
+
+    info = {
+        "api_key_set": assistant.has_api_key(),
+        "models": assistant.MODELS,
+        "commit": (os.environ.get("VERCEL_GIT_COMMIT_SHA") or "local")[:7],
+    }
     if not info["api_key_set"]:
         info["ok"] = False
         info["error"] = "GEMINI_API_KEY is not set for this deployment. Add it in Vercel, then redeploy."
         return JsonResponse(info)
-    try:
-        r = assistant.respond([], "Reply with the single word: ok")
-        info.update(ok=True, model_used=assistant.current_model(), sample_reply=r["reply"][:80])
-    except genai_errors.APIError as e:
-        info.update(ok=False, model_tried=assistant.current_model(),
-                    error_code=getattr(e, "code", None), error=str(e)[:300])
-    except Exception as e:  # noqa: BLE001
-        info.update(ok=False, error=f"{type(e).__name__}: {str(e)[:300]}")
+
+    def probe(model):
+        t = time.time()
+        try:
+            assistant._generate(model, [gtypes.Content(role="user", parts=[gtypes.Part(text="Say ok")])])
+            return {"model": model, "ok": True, "seconds": round(time.time() - t, 1)}
+        except genai_errors.APIError as e:
+            return {"model": model, "ok": False, "seconds": round(time.time() - t, 1),
+                    "code": getattr(e, "code", None), "error": str(e)[:200]}
+        except Exception as e:  # noqa: BLE001
+            return {"model": model, "ok": False, "seconds": round(time.time() - t, 1),
+                    "error": f"{type(e).__name__}: {str(e)[:200]}"}
+
+    with ThreadPoolExecutor(max_workers=len(assistant.MODELS)) as pool:
+        info["results"] = list(pool.map(probe, assistant.MODELS))
+    info["ok"] = any(r["ok"] for r in info["results"])
     return JsonResponse(info)
 
 
