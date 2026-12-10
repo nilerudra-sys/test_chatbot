@@ -111,6 +111,23 @@ def health(request):
     with ThreadPoolExecutor(max_workers=len(assistant.MODELS)) as pool:
         info["results"] = list(pool.map(probe, assistant.MODELS))
     info["ok"] = any(r["ok"] for r in info["results"])
+
+    # Full chat test: the same path the chat window uses, two turns, with a tool call.
+    import traceback
+    chat = {}
+    try:
+        t = time.time()
+        r1 = assistant.respond([], "I sell on Amazon and use Tally, about 1500 orders a month. How much time would I save?")
+        chat["turn1"] = {"ok": True, "seconds": round(time.time() - t, 1), "model": assistant.current_model(),
+                         "reply": r1["reply"][:150], "cards": [c.get("type") for c in r1["cards"]]}
+        t = time.time()
+        r2 = assistant.respond(r1["history"], "Just exploring")
+        chat["turn2"] = {"ok": True, "seconds": round(time.time() - t, 1), "reply": r2["reply"][:150]}
+    except Exception as e:  # noqa: BLE001
+        chat["ok"] = False
+        chat["error"] = f"{type(e).__name__}: {str(e)[:400]}"
+        chat["trace"] = traceback.format_exc().splitlines()[-8:]
+    info["chat_test"] = chat
     return JsonResponse(info)
 
 
